@@ -1,0 +1,26 @@
+name: Release
+
+# Triggered on a v* tag push. Uses RubyGems Trusted Publishing (OIDC) —
+# no long-lived API token required once the maintainer registers the repo
+# at https://rubygems.org/profile/oidc/api_key_roles.
+#
+# No untrusted-input interpolations.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - uses: rubygems/release-gem@v1
